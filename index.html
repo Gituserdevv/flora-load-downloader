@@ -382,18 +382,40 @@
         }
 
         function triggerDownload() {
-            const url = document.getElementById('mediaUrl').value;
-            const status = document.getElementById('statusMessage');
-            if(!url) {
-                status.innerText = "Please input a valid target link.";
-                return;
-            }
-            status.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Querying floral backend node hooks for asset streams...";
-            // Simulate hook completion 
-            setTimeout(() => {
-                status.innerHTML = "<span style='color: #2a9d8f;'><i class='fa-solid fa-check'></i> Assets fetched successfully! Forwarding target zip bundle down to client device layout...</span>";
-            }, 2000);
+    const url = document.getElementById('mediaUrl').value;
+    const status = document.getElementById('statusMessage');
+    
+    if(!url) {
+        status.innerText = "Please input a valid target link.";
+        return;
+    }
+    
+    status.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Querying floral backend node hooks for asset streams...";
+    
+    // आपका असली बैकएंड सर्वर कॉल
+    fetch('https://flora-backend-c922.onrender.com/api/fetch', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ url: url })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.error) {
+            status.innerHTML = `<span style='color: #ff4d6d;'><i class='fa-solid fa-circle-xmark'></i> Error: ${data.error}</span>`;
+        } else if(data.download_url) {
+            status.innerHTML = `<span style='color: #2a9d8f;'><i class='fa-solid fa-check'></i> Assets fetched successfully! <a href="${data.download_url}" target="_blank" style="color: #ff758f; font-weight: bold; text-decoration: underline;">Click here to Download Media</a></span>`;
+        } else {
+            status.innerHTML = "<span style='color: #2a9d8f;'><i class='fa-solid fa-check'></i> Action processed on backend endpoint.</span>";
         }
+    })
+    .catch(err => {
+        status.innerHTML = "<span style='color: #ff4d6d;'><i class='fa-solid fa-circle-xmark'></i> Server is waking up/responding. Please try again in a few seconds.</span>";
+        console.error(err);
+    });
+}
+        
     </script>
 </body>
 </html>
