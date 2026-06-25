@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraLoad - Premium All Media Downloader</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-pink: #fff0f3;
+            --accent-rose: #ffccd5;
+            --deep-rose: #ffb3c1;
+            --text-dark: #4a3b32;
+            --text-muted: #8c786c;
+            --pure-white: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 182, 193, 0.4);
+            --card-shadow: 0 8px 32px 0 rgba(255, 179, 193, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-pink);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            background-size: contain;
+            background-repeat: no-repeat;
+        }
+
+        body::before {
+            top: -50px;
+            left: -50px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ff4d6d' d='M50,30 C45,15 30,15 35,30 C20,30 20,45 35,45 C30,60 45,60 50,45 C55,60 70,60 65,45 C80,45 80,30 65,30 C70,15 55,15 50,30 Z'/%3E%3C/svg%3E");
+        }
+        body::after {
+            bottom: -50px;
+            right: -50px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23ff4d6d' d='M50,30 C45,15 30,15 35,30 C20,30 20,45 35,45 C30,60 45,60 50,45 C55,60 70,60 65,45 C80,45 80,30 65,30 C70,15 55,15 50,30 Z'/%3E%3C/svg%3E");
+            transform: rotate(180deg);
+        }
+
+        .app-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #ff4d6d;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .navigation-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            background: var(--pure-white);
+            border: 1px solid var(--glass-border);
+            padding: 12px 28px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background: #ff758f;
+            color: white;
+            border-color: #ff758f;
+            transform: translateY(-2px);
+        }
+
+        .panel-section {
+            background: var(--pure-white);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            display: none;
+        }
+
+        .panel-section.active-panel {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .platform-badges {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--glass-border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge i { color: #ff758f; }
+
+        .input-group {
+            position: relative;
+            display: flex;
+            background: white;
+            border: 2px solid var(--accent-rose);
+            border-radius: 50px;
+            padding: 6px 6px 6px 20px;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(255, 117, 143, 0.1);
+        }
+
+        .input-group input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: transparent;
+        }
+
+        .input-group button {
+            background: #ff758f;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .input-group button:hover {
+            background: #ff4d6d;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border-left: 5px solid #ff758f;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .metric-card h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .metric-card .value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .config-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .config-table th, .config-table td {
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--accent-rose);
+        }
+
+        .config-table th {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--deep-rose);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px; width: 16px;
+            left: 4px; bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: #ff4d6d; }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* Multi-quality button styles */
+        .quality-btn-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .download-option-btn {
+            background: linear-gradient(135deg, #ff758f, #ff4d6d);
+            color: white;
+            padding: 14px;
+            text-decoration: none;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.2);
+        }
+
+        .download-option-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 77, 109, 0.4);
+            filter: brightness(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>FloraLoad</h1>
+            <p>Elegant & Intelligent All-in-One Platform Media Downloader</p>
+        </header>
+
+        <div class="navigation-tabs">
+            <button class="tab-btn active" onclick="switchPanel('downloader')"><i class="fa-solid fa-cloud-arrow-down"></i> Downloader</button>
+            <button class="tab-btn" onclick="switchPanel('control-panel')"><i class="fa-solid fa-sliders"></i> Control Panel</button>
+        </div>
+
+        <div id="downloader" class="panel-section active-panel">
+            <div class="platform-badges">
+                <div class="badge"><i class="fa-brands fa-instagram"></i> Stories & Reels</div>
+                <div class="badge"><i class="fa-brands fa-tiktok"></i> TikTok DP & Post</div>
+                <div class="badge"><i class="fa-brands fa-youtube"></i> Shorts</div>
+                <div class="badge"><i class="fa-solid fa-circle-user"></i> High-Res DP</div>
+                <div class="badge"><i class="fa-solid fa-star"></i> Highlights</div>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="mediaUrl" placeholder="Paste link to Stories, Reels, Posts, Highlights or DPs here...">
+                <button onclick="triggerDownload()">Fetch Media</button>
+            </div>
+            
+            <div id="statusMessage" style="margin-top: 25px; text-align: center; color: var(--text-dark);"></div>
+        </div>
+
+        <div id="control-panel" class="panel-section">
+            <h3 style="font-family:'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 25px;">Engine Analytics & Configurations</h3>
+            
+            <div class="control-grid">
+                <div class="metric-card">
+                    <h4>Total Media Extracted</h4>
+                    <div class="value">24,892</div>
+                </div>
+                <div class="metric-card">
+                    <h4>API Server Status</h4>
+                    <div class="value" style="color: #2a9d8f;">Active</div>
+                </div>
+                <div class="metric-card">
+                    <h4>Proxy Rotations / Min</h4>
+                    <div class="value">142</div>
+                </div>
+            </div>
+
+            <h3 style="font-family:'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 15px;">Target Scraper Rules</h3>
+            <table class="config-table">
+                <thead>
+                    <tr>
+                        <th>Module Feature Target</th>
+                        <th>Status</th>
+                        <th>Fallback Routing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Instagram Stories & Highlights (Private Profile Wrapper)</td>
+                        <td>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </td>
+                        <td>Session Cookie Auth Pool</td>
+                    </tr>
+                    <tr>
+                        <td>High Quality Display Picture (HD DP) Upscaling</td>
+                        <td>
+                            <label class="toggle-switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </td>
+                        <td>Direct Graph API URL</td>
+                    </tr>
+                    <tr>
+                        <td>TikTok / Reels Audio Track Separation (.mp3 auto-convert)</td>
+                        <td>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </td>
+                        <td>FFmpeg Web Assembly Layer</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function switchPanel(panelId) {
+            document.querySelectorAll('.panel-section').forEach(panel => {
+                panel.classList.remove('active-panel');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            document.getElementById(panelId).classList.add('active-panel');
+            event.currentTarget.classList.add('active');
+        }
+
+        // 🚀 नया क्लाइंट-साइड मल्टी-क्वालिटी एक्सट्रैक्टर इंजन
+        async function triggerDownload() {
+            const url = document.getElementById('mediaUrl').value;
+            const status = document.getElementById('statusMessage');
+            
+            if(!url) {
+                status.innerHTML = "<span style='color: #ff4d6d;'><i class='fa-solid fa-circle-xmark'></i> Please input a valid target link.</span>";
+                return;
+            }
+            
+            status.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Analyzing video metadata and extracting quality layers directly from client node...";
+            
+            const gatewayUrl = `https://api.v02.subscene.download/api/download?url=${encodeURIComponent(url)}`;
+
+            try {
+                const response = await fetch(gatewayUrl);
+                const data = await response.json();
+
+                if (data.success && data.links && data.links.length > 0) {
+                    let htmlContent = `
+                        <div style="margin-top: 10px; padding: 20px; border: 1px solid var(--glass-border); border-radius: 16px; background: white; text-align: left; box-shadow: var(--card-shadow); animation: fadeIn 0.4s ease;">
+                            <h4 style="color: var(--text-dark); margin-bottom: 15px; font-weight: 500;"><i class="fa-solid fa-square-check" style="color: #2a9d8f;"></i> ${data.title || 'Extracted Media Asset'}</h4>
+                    `;
+
+                    if (data.thumbnail) {
+                        htmlContent += `<div style="text-align: center; margin-bottom: 20px;"><img src="${data.thumbnail}" style="max-width: 180px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);"></div>`;
+                    }
+
+                    htmlContent += `<p style="font-weight: 500; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; border-bottom: 1px solid #eee; padding-bottom: 5px;">Available Quality Formats:</p>`;
+                    htmlContent += `<div class="quality-btn-group">`;
+
+                    // यहाँ हर एक उपलब्ध वीडियो/ऑडियो क्वालिटी का बटन ऑटोमैटिक बनेगा
+                    data.links.forEach(link => {
+                        let qualityLabel = link.quality || link.resolution || "Download";
+                        let icon = "fa-video";
+                        
+                        // ऑडियो ट्रैक के लिए आइकॉन चेंज करना
+                        if(link.type && (link.type.toLowerCase() === 'audio' || link.type.toLowerCase() === 'mp3')) {
+                            icon = "fa-music";
+                            qualityLabel = "Audio Track (MP3)";
+                        } else {
+                            qualityLabel = "Video " + qualityLabel;
+                        }
+
+                        htmlContent += `
+                            <a href="${link.url}" target="_blank" download class="download-option-btn">
+                               <i class="fa-solid ${icon}"></i> ${qualityLabel}
+                            </a>
+                        `;
+                    });
+
+                    htmlContent += `</div></div>`;
+                    status.innerHTML = htmlContent;
+
+                } else {
+                    fetchBackupMedia(url, status);
+                }
+            } catch (error) {
+                fetchBackupMedia(url, status);
+            }
+        }
+
+        // 🔄 बैकअप कनवर्टर इंजन (अगर मुख्य गेटवे पर रिस्पॉन्स न मिले)
+        async function fetchBackupMedia(url, container) {
+            try {
+                const backupUrl = `https://api.fabdl.com/youtube/get-video-info?url=${encodeURIComponent(url)}`;
+                const res = await fetch(backupUrl);
+                const data = await res.json();
+
+                if (data.result) {
+                    let htmlContent = `
+                        <div style="margin-top: 10px; padding: 20px; border: 1px solid var(--glass-border); border-radius: 16px; background: white; text-align: left; box-shadow: var(--card-shadow);">
+                            <h4 style="color: var(--text-dark); margin-bottom: 15px;"><i class="fa-solid fa-square-check" style="color: #2a9d8f;"></i> ${data.result.title}</h4>
+                            <p style="font-weight: 500; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">Available Quality Formats:</p>
+                            <div class="quality-btn-group">
+                    `;
+
+                    if (data.result.download_url) {
+                        htmlContent += `
+                            <a href="${data.result.download_url}" target="_blank" class="download-option-btn" style="background: linear-gradient(135deg, #2a9d8f, #264653); box-shadow: 0 4px 15px rgba(42, 157, 143, 0.2);">
+                               <i class="fa-solid fa-video"></i> Download Best HD Quality
+                            </a>`;
+                    }
+                    
+                    htmlContent += `</div></div>`;
+                    container.innerHTML = htmlContent;
+                } else {
+                    container.innerHTML = "<span style='color: #ff4d6d;'><i class='fa-solid fa-triangle-exclamation'></i> Media stream unavailable or restricted. Please try a different link.</span>";
+                }
+            } catch (e) {
+                container.innerHTML = "<span style='color: #ff4d6d;'><i class='fa-solid fa-triangle-exclamation'></i> Network connection error. Please refresh and try again.</span>";
+            }
+        }
+    </script>
+</body>
+</html>
